@@ -50,7 +50,8 @@ code { font: 0.875em/1.6 "Cascadia Mono", Consolas, monospace; overflow-wrap: an
 .message small { display: block; color: var(--muted); font-size: 0.875rem; }
 mark { background: var(--mark); color: #704900; box-shadow: inset 0 -2px var(--mark-line); padding: 0 2px; }
 .shot picture { display: block; margin-top: 14px; }
-.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 48px -18px rgba(17, 24, 52, .3); }
+.shot picture { overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 48px -18px rgba(17, 24, 52, .3); }
+.shot img { display: block; width: 100%; height: auto; }
 figcaption { margin-top: 14px; max-width: 68ch; color: var(--muted); font-size: 0.9375rem; }
 
 section { margin-top: clamp(64px, 9vw, 104px); }
@@ -75,9 +76,35 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
   .steps li { padding: 20px 20px 20px 52px; }
   .steps li::before { left: 20px; top: 18px; }
   .button { width: 100%; justify-content: center; }
-  .shot picture { max-width: 420px; }
+  .shot picture { max-width: 420px; --row-1: 48%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+
+/* The opening plays once: the message arrives, its key phrase is marked, the proposed changes
+   appear row by row. Without motion (or support for it) everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > *, .message, .shot picture { animation: rise 600ms cubic-bezier(.2, .8, .2, 1) both; }
+  .hero > :nth-child(2) { animation-delay: 70ms; }
+  .hero > :nth-child(n+3) { animation-delay: 140ms; }
+  .message { animation-delay: 450ms; }
+  .message mark { background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 100% 100%; animation: sweep 700ms 1050ms ease-in-out both; }
+  .shot picture { animation-delay: 1500ms; }
+  .shot img { animation: rows 1900ms 1900ms cubic-bezier(.3, .7, .2, 1) both; }
+  .button:hover svg { animation: nudge 700ms ease-in-out; }
+  @supports (animation-timeline: view()) {
+    .steps li, .facts > div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes sweep { from { background-size: 0 100%; box-shadow: inset 0 -2px transparent; color: inherit; } }
+@keyframes rows {
+  0% { clip-path: inset(0 0 100% 0); }
+  15%, 25% { clip-path: inset(0 0 74% 0); }
+  42%, 55% { clip-path: inset(0 0 var(--row-1, 46%) 0); }
+  72%, 82% { clip-path: inset(0 0 18% 0); }
+  100% { clip-path: inset(0); }
+}
+@keyframes nudge { 50% { transform: translateY(4px); } }
 </style>
 </head>
 <body>
