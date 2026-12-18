@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install InboxCell AI for Windows</title>
+<meta name="description" content="InboxCell AI turns emails, Teams posts and meeting minutes into reviewed updates of your Excel sheets. Download it for Windows.">
+<meta property="og:title" content="Install InboxCell AI for Windows">
+<meta property="og:description" content="Turn messages into Excel updates you approve.">
+<meta property="og:image" content="https://nickszone.github.io/inboxcell-releases/assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+/* Colors and shapes come from the app's own stylesheet. */
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9; --surface: #fff; --border: #e2e5ea; --text: #1d2330; --muted: #596377;
+  --accent: #2f5bd3; --accent-hover: #2549b0;
+  --mark: #fff6dc; --mark-line: #f0d878; --navy: #1c2333; --navy-text: #c9d1e3;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.5rem); font-weight: 650; max-width: 17ch; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 650; }
+h3 { font-size: 1.0625rem; font-weight: 650; line-height: 1.4; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid #8fabf0; outline-offset: 3px; border-radius: 6px; }
+code { font: 0.875em/1.6 "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+.top { background: var(--navy); color: #fff; padding: 24px 0 clamp(150px, 20vw, 230px); }
+.top :focus-visible { outline-color: #fff; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 650; }
+.brand img { width: 36px; height: 36px; }
+.hero { padding-top: clamp(44px, 7vw, 84px); }
+.lead { max-width: 56ch; margin-top: 20px; font-size: 1.1875rem; color: var(--navy-text); }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 32px; }
+.button { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 26px; border-radius: 12px; background: #fff; color: var(--navy); font-size: 1.0625rem; font-weight: 650; text-decoration: none; transition: background 140ms; }
+.button:hover { background: #dfe7fb; color: var(--navy); }
+.button svg { width: 20px; height: 20px; flex: none; }
+.meta { color: var(--navy-text); font-size: 0.9375rem; line-height: 1.5; }
+.note { margin-top: 20px; max-width: 56ch; padding-left: 14px; border-left: 3px solid var(--mark-line); }
+[hidden] { display: none !important; }
+
+.shot { margin-top: calc(-1 * clamp(102px, 15vw, 174px)); }
+.message { padding: 16px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; width: fit-content; max-width: 100%; box-shadow: 0 12px 32px -14px rgba(17, 24, 52, .35); }
+.message small { display: block; color: var(--muted); font-size: 0.875rem; }
+mark { background: var(--mark); color: #704900; box-shadow: inset 0 -2px var(--mark-line); padding: 0 2px; }
+.shot picture { display: block; margin-top: 14px; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 48px -18px rgba(17, 24, 52, .3); }
+figcaption { margin-top: 14px; max-width: 68ch; color: var(--muted); font-size: 0.9375rem; }
+
+section { margin-top: clamp(64px, 9vw, 104px); }
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px 48px; align-items: start; }
+.split > div > h2 + p { margin-top: 14px; color: var(--muted); }
+.steps { list-style: none; padding: 0; counter-reset: s; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.steps li { counter-increment: s; position: relative; padding: 22px 26px 22px 68px; }
+.steps li + li { border-top: 1px solid var(--border); }
+.steps li::before { content: counter(s); position: absolute; left: 26px; top: 20px; font-weight: 650; font-size: 1.1875rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.steps p { margin-top: 4px; color: var(--muted); }
+.steps strong { color: var(--text); font-weight: 650; }
+.facts > div { padding: 20px 0; border-top: 1px solid var(--border); }
+.facts > div:first-child { padding-top: 0; border-top: 0; }
+.facts dt { font-weight: 650; }
+.facts dd { margin-top: 4px; color: var(--muted); max-width: 66ch; }
+pre { margin: 10px 0 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; color: var(--text); white-space: pre-wrap; }
+footer { margin-top: clamp(64px, 9vw, 104px); padding: 28px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9375rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .steps li { padding: 20px 20px 20px 52px; }
+  .steps li::before { left: 20px; top: 18px; }
+  .button { width: 100%; justify-content: center; }
+  .shot picture { max-width: 420px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="assets/icon.png" alt="" width="36" height="36">InboxCell AI</div>
+    <div class="hero">
+      <h1>Turn messages into Excel updates you approve</h1>
+      <p class="lead">InboxCell reads an email, Teams post or meeting minutes and proposes the matching changes in your project's Excel sheets. Nothing is written until you approve it.</p>
+      <div class="get">
+        <a class="button" id="download" href="https://github.com/NicksZone/inboxcell-releases/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+          <span>Download for Windows</span>
+        </a>
+        <p class="meta"><span id="version" aria-live="polite"></span>Windows 10 or 11, 64-bit<br><a href="#install" style="color:#fff">How to install</a></p>
+      </div>
+      <p class="meta note" id="other-os" hidden>InboxCell runs only on Windows. Open this page on your Windows PC to install it.</p>
+      <p class="meta note" id="no-release" hidden>The first version isn't available to download yet. Please check back soon.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <figure class="shot">
+    <div class="message"><small>A message arrives</small><mark>Packaging will arrive on March 14, 2027</mark>.</div>
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/review-narrow.webp" width="751" height="1108">
+      <img src="assets/review.webp" width="1908" height="788" alt="InboxCell's review screen. The packaging delivery date is proposed to change from 2027-03-05 to 2027-03-14 in supplier_tracker.xlsx and project_schedule.xlsx, with a button to apply both changes.">
+    </picture>
+    <figcaption>The built-in offline demo. One message changes the same delivery date in two linked workbooks, and you tick what gets written.</figcaption>
+  </figure>
+
+  <section id="install" class="split">
+    <div>
+      <h2>Install it</h2>
+      <p>You can try the demo straight away. Reading your own messages needs an Anthropic API key.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Download and open the installer</h3>
+        <p>If Edge says the file isn't commonly downloaded, open the menu next to it and choose <strong>Keep</strong>.</p></li>
+      <li><h3>Allow it in Windows</h3>
+        <p>The installer isn't code-signed yet, so Windows may show “Windows protected your PC”. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Only do this for a file you downloaded from this page.</p></li>
+      <li><h3>Follow the setup</h3>
+        <p>Choose who can use the app and where to put it, then start InboxCell AI.</p></li>
+      <li><h3>Try the demo</h3>
+        <p>Choose <strong>Try offline demo</strong> on the welcome screen. It uses sample workbooks and needs no API key.</p></li>
+      <li><h3>Connect Claude and open your folder</h3>
+        <p>Create a key in the <a href="https://platform.claude.com/settings/keys">Claude Console</a> and save it under <strong>Settings</strong>. Then choose <strong>Open folder</strong> and pick a folder of Excel files. Start with copies of your workbooks.</p></li>
+    </ol>
+  </section>
+
+  <section class="split">
+    <div><h2>Good to know</h2></div>
+    <dl class="facts">
+      <div><dt>Which files work</dt>
+        <dd>Excel workbooks (<code>.xlsx</code> and <code>.xlsm</code>) in a folder on your PC. Each sheet needs one header row and one column that names its rows. Saving can remove charts and images from a workbook, so InboxCell makes a backup before every write.</dd></div>
+      <div><dt>What leaves your PC</dt>
+        <dd>When you use an AI feature, your text and related project data, such as sheet names and rows, go to Anthropic's Claude. Anthropic bills usage to your API key. The key is stored in Windows Credential Manager.</dd></div>
+      <div><dt>Updates</dt>
+        <dd>InboxCell checks for new versions and downloads them in the background. They install when you choose <strong>Restart to update</strong> or quit the app. If you have version 0.5.0 or older, install the new version from this page once.</dd></div>
+      <div><dt>If Windows still blocks it</dt>
+        <dd>Smart App Control in Windows 11 can block unsigned apps without offering <strong>Run anyway</strong>. On a work PC, your IT department may need to allow the app.</dd></div>
+      <div><dt>Uninstall</dt>
+        <dd>Open Windows <strong>Settings → Apps → Installed apps</strong>, find InboxCell AI and choose <strong>Uninstall</strong>.</dd></div>
+      <div id="checksum" hidden><dt>Check your download</dt>
+        <dd>Run this in PowerShell in your Downloads folder and compare the result with the SHA-256 value below.
+          <pre><code id="command"></code></pre><pre><code id="hash"></code></pre></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>InboxCell AI</span>
+  <a href="https://github.com/NicksZone/inboxcell-releases/releases">All versions</a>
+</div></footer>
+
+<script>
+// Point the button at the newest installer. If GitHub can't be reached, it still opens the release page.
+(async () => {
+  const $ = (id) => document.getElementById(id)
+  if (!/Windows/.test(navigator.userAgent)) $('other-os').hidden = false
+  try {
+    const response = await fetch('https://api.github.com/repos/NicksZone/inboxcell-releases/releases/latest')
+    if (response.status === 404) {
+      $('no-release').hidden = false
+      $('download').hidden = true
+      return
+    }
+    if (!response.ok) return
+    const release = await response.json()
+    const file = release.assets.find((a) => /^InboxCell-AI-Setup-[\d.]+\.exe$/.test(a.name))
+    if (!file) return
+    $('download').href = file.browser_download_url
+    $('version').textContent = `Version ${release.tag_name.replace(/^v/, '')}, ${Math.round(file.size / 1e6)} MB. `
+    if (file.digest?.startsWith('sha256:')) {
+      $('command').textContent = `(Get-FileHash .\\${file.name}).Hash.ToLower()`
+      $('hash').textContent = file.digest.slice(7)
+      $('checksum').hidden = false
+    }
+  } catch { /* offline or blocked: the plain link still works */ }
+})()
+</script>
+</body>
+</html>
