@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install InboxCell AI for Windows</title>
-<meta name="description" content="InboxCell AI turns emails, Teams posts and meeting minutes into reviewed updates of your Excel sheets. Download it for Windows.">
-<meta property="og:title" content="Install InboxCell AI for Windows">
+<title>InboxCell for Windows · Claude and local Qwen</title>
+<meta name="description" content="InboxCell AI turns emails, Teams posts and meeting minutes into reviewed updates of your Excel sheets. Choose Claude with your own API key or run Qwen locally on Windows.">
+<meta property="og:title" content="InboxCell for Windows · Claude and local Qwen">
 <meta property="og:description" content="Turn messages into Excel updates you approve.">
 <meta property="og:image" content="https://nickszone.github.io/inboxcell-releases/assets/icon.png">
 <link rel="icon" type="image/png" href="assets/icon.png">
@@ -105,6 +105,21 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
   100% { clip-path: inset(0); }
 }
 @keyframes nudge { 50% { transform: translateY(4px); } }
+.hero {display:grid; grid-template-columns:1.04fr 1fr; align-items:center; gap:clamp(28px,5vw,72px)}
+.editions {border:1px solid #48546a; background:#242e42; border-radius:20px; padding:4px 24px}
+.editions article {padding:22px 0}
+.editions article+article {border-top:1px solid #48546a}
+.editions h2 {font-size:1.4rem; display:flex; align-items:center; gap:12px}
+.editions h2 svg {width:23px; height:23px; color:#98baff}
+#qwen h2 svg {color:#81e7c2}
+.editions p {color:var(--navy-text); font-size:1rem; line-height:1.45; margin:9px 0 15px}
+.editions .button {font-size:.98rem; min-height:44px; padding:10px 17px; border-radius:9px}
+#qwen .button {background:#a2eed5}
+#qwen .button:hover {background:#c2f6e5}
+.editions .get {margin:0;gap:8px 14px}
+.platform {display:flex;gap:8px 16px; flex-wrap:wrap; margin-top:24px; color:var(--navy-text);font-size:.96rem}
+.platform a {color:white}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.editions{padding:0 18px}.hero h1{max-width:22ch}}
 </style>
 </head>
 <body>
@@ -112,17 +127,36 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
   <div class="wrap">
     <div class="brand"><img src="assets/icon.png" alt="" width="36" height="36">InboxCell AI</div>
     <div class="hero">
-      <h1>Turn messages into Excel updates you approve</h1>
-      <p class="lead">InboxCell reads an email, Teams post or meeting minutes and proposes the matching changes in your project's Excel sheets. Nothing is written until you approve it.</p>
-      <div class="get">
-        <a class="button" id="download" href="https://github.com/NicksZone/inboxcell-releases/releases/latest">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-          <span>Download for Windows</span>
-        </a>
-        <p class="meta"><span id="version" aria-live="polite"></span>Windows 10 or 11, 64-bit<br><a href="#install" style="color:#fff">How to install</a></p>
+      <div>
+        <h1>Turn messages into Excel updates you approve</h1>
+        <p class="lead">Paste an email, a Teams message or meeting notes. InboxCell finds the matching cells across your workbooks and shows you every change before you apply it.</p>
+        <div class="platform">Windows 10 or 11 · x64 <a href="#install">How to install</a></div>
+        <p class="meta note" id="other-os" hidden>Open this page on a Windows PC to install InboxCell.</p>
       </div>
-      <p class="meta note" id="other-os" hidden>InboxCell runs only on Windows. Open this page on your Windows PC to install it.</p>
-      <p class="meta note" id="no-release" hidden>The first version isn't available to download yet. Please check back soon.</p>
+      <div class="editions" aria-label="Choose an edition">
+        <article id="claude">
+          <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.5 8 5.5 5.5 0 1 1 18 19Z"/></svg>Claude</h2>
+          <p>Use your own Anthropic API key. Claude processes your messages and relevant project data online. API charges apply.</p>
+          <div class="get">
+            <a class="button" href="https://github.com/NicksZone/inboxcell-releases/releases/latest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+              Download Claude edition
+            </a>
+            <span class="meta" aria-live="polite">Windows x64</span>
+          </div>
+        </article>
+        <article id="qwen">
+          <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H3z M8 21h8 M12 17v4"/></svg>Local Qwen</h2>
+          <p>Run AI on your PC without an API key. Download the 2.50 GB model once, then work offline. We recommend 16 GB of RAM.</p>
+          <div class="get">
+            <a class="button" href="https://github.com/NicksZone/inboxcell-qwen-releases/releases/latest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+              Download Qwen edition
+            </a>
+            <span class="meta" aria-live="polite">Windows x64</span>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </header>
@@ -139,20 +173,19 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
   <section id="install" class="split">
     <div>
-      <h2>Install it</h2>
-      <p>You can try the demo straight away. Reading your own messages needs an Anthropic API key.</p>
+      <h2>Install InboxCell</h2>
+      <p>Both editions let you review proposed changes, apply selected edits and undo a batch. Choose where your AI requests run.</p>
     </div>
     <ol class="steps">
-      <li><h3>Download and open the installer</h3>
-        <p>If Edge says the file isn't commonly downloaded, open the menu next to it and choose <strong>Keep</strong>.</p></li>
-      <li><h3>Allow it in Windows</h3>
-        <p>The installer isn't code-signed yet, so Windows may show “Windows protected your PC”. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Only do this for a file you downloaded from this page.</p></li>
-      <li><h3>Follow the setup</h3>
-        <p>Choose who can use the app and where to put it, then start InboxCell AI.</p></li>
-      <li><h3>Try the demo</h3>
-        <p>Choose <strong>Try offline demo</strong> on the welcome screen. It uses sample workbooks and needs no API key.</p></li>
-      <li><h3>Connect Claude and open your folder</h3>
-        <p>Create a key in the <a href="https://platform.claude.com/settings/keys">Claude Console</a> and save it under <strong>Settings</strong>. Then choose <strong>Open folder</strong> and pick a folder of Excel files. Start with copies of your workbooks.</p></li>
+      <li><h3>Choose your installer</h3>
+        <p>Download the <a href="#claude">Claude edition</a> for online AI or the <a href="#qwen">Qwen edition</a> for local AI. Qwen uses a compatible Vulkan GPU when available and can run more slowly on the CPU.</p></li>
+      <li><h3>Check the file and run setup</h3>
+        <p>These Windows installers are unsigned. Check the publisher’s GitHub release and compare the file checksum below before running the installer. Follow your organization’s security rules.</p></li>
+      <li><h3>Set up your edition</h3>
+        <p><strong>Claude</strong> users can try the offline demo immediately. For your own messages, create a key in the <a href="https://platform.claude.com/settings/keys">Claude Console</a> and save it in Settings.</p>
+        <p><strong>Qwen</strong> asks to download the model from Hugging Face on first launch. You can also select a matching copy of the <a href="https://huggingface.co/fzhnk/qwen3-4b-instruct-2507-gguf/resolve/9dd09a101cf5d79ffbebec7993b88bf7dfe61278/qwen3-4b-instruct-2507-q4_K_M.gguf">Qwen3 4B model</a>. InboxCell verifies it before use.</p></li>
+      <li><h3>Review a sample change</h3>
+        <p>Choose <strong>Try offline demo</strong> to see a delivery date change in two workbooks. When you’re ready, choose <strong>Open folder</strong> and start with copies of your spreadsheets.</p></li>
     </ol>
   </section>
 
@@ -162,50 +195,60 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
       <div><dt>Which files work</dt>
         <dd>Excel workbooks (<code>.xlsx</code> and <code>.xlsm</code>) in a folder on your PC. Each sheet needs one header row and one column that names its rows. Saving can remove charts and images from a workbook, so InboxCell makes a backup before every write.</dd></div>
       <div><dt>What leaves your PC</dt>
-        <dd>When you use an AI feature, your text and related project data, such as sheet names and rows, go to Anthropic's Claude. Anthropic bills usage to your API key. The key is stored in Windows Credential Manager.</dd></div>
+        <dd>With Qwen, AI requests stay on your PC. Model downloads and update checks use the internet. Optional Microsoft Graph monitoring connects to Microsoft. With the Claude edition, when you use an AI feature, your text and related project data, such as sheet names and rows, go to Anthropic's Claude. Anthropic bills usage to your API key. The key is stored in Windows Credential Manager.</dd></div>
       <div><dt>Updates</dt>
-        <dd>InboxCell checks for new versions and downloads them in the background. They install when you choose <strong>Restart to update</strong> or quit the app. If you have version 0.5.0 or older, install the new version from this page once.</dd></div>
+        <dd>Each installed edition checks its own release channel and downloads updates in the background. Qwen keeps the model across app updates. Older portable builds need a manual install. They install when you choose <strong>Restart to update</strong> or quit the app. If you have version 0.5.0 or older, install the new version from this page once.</dd></div>
       <div><dt>If Windows still blocks it</dt>
         <dd>Smart App Control in Windows 11 can block unsigned apps without offering <strong>Run anyway</strong>. On a work PC, your IT department may need to allow the app.</dd></div>
       <div><dt>Uninstall</dt>
-        <dd>Open Windows <strong>Settings → Apps → Installed apps</strong>, find InboxCell AI and choose <strong>Uninstall</strong>.</dd></div>
-      <div id="checksum" hidden><dt>Check your download</dt>
-        <dd>Run this in PowerShell in your Downloads folder and compare the result with the SHA-256 value below.
-          <pre><code id="command"></code></pre><pre><code id="hash"></code></pre></dd></div>
+        <dd>Open Windows <strong>Settings → Apps → Installed apps</strong>, find InboxCell AI or InboxCell Qwen and choose <strong>Uninstall</strong>.</dd></div>
+      <div><dt>Verify your installer</dt>
+        <dd>Run <code>Get-FileHash</code> followed by the installer filename in PowerShell. Compare the SHA-256 result with the matching release on GitHub or the value shown here.</dd>
+        <dd id="claude-hash" hidden></dd><dd id="qwen-hash" hidden></dd></div>
     </dl>
   </section>
 </main>
 
 <footer><div class="wrap">
   <span>InboxCell AI</span>
-  <a href="https://github.com/NicksZone/inboxcell-releases/releases">All versions</a>
+  <a href="https://github.com/NicksZone/inboxcell-releases/releases">Claude releases</a>
+  <a href="https://github.com/NicksZone/inboxcell-qwen-releases/releases">Qwen releases</a>
 </div></footer>
 
 <script>
-// Point the button at the newest installer. If GitHub can't be reached, it still opens the release page.
-(async () => {
-  const $ = (id) => document.getElementById(id)
-  if (!/Windows/.test(navigator.userAgent)) $('other-os').hidden = false
+if (!/Windows/.test(navigator.userAgent)) document.getElementById('other-os').hidden = false
+async function latest(id, repo, prefix) {
+  const section = document.getElementById(id)
+  const button = section.querySelector('a')
+  const meta = section.querySelector('.meta')
   try {
-    const response = await fetch('https://api.github.com/repos/NicksZone/inboxcell-releases/releases/latest')
+    const response = await fetch('https://api.github.com/repos/NicksZone/' + repo + '/releases/latest')
     if (response.status === 404) {
-      $('no-release').hidden = false
-      $('download').hidden = true
+      button.hidden = true
+      meta.textContent = 'No published installer yet'
       return
     }
     if (!response.ok) return
     const release = await response.json()
-    const file = release.assets.find((a) => /^InboxCell-AI-Setup-[\d.]+\.exe$/.test(a.name))
+    const version = release.tag_name.replace(/^v/, '')
+    if (!/^\d+\.\d+\.\d+$/.test(version)) return
+    const file = release.assets.find(a => a.name === prefix + version + '.exe')
     if (!file) return
-    $('download').href = file.browser_download_url
-    $('version').textContent = `Version ${release.tag_name.replace(/^v/, '')}, ${Math.round(file.size / 1e6)} MB. `
-    if (file.digest?.startsWith('sha256:')) {
-      $('command').textContent = `(Get-FileHash .\\${file.name}).Hash.ToLower()`
-      $('hash').textContent = file.digest.slice(7)
-      $('checksum').hidden = false
+    button.href = 'https://github.com/NicksZone/' + repo + '/releases/download/v' + version + '/' + file.name
+    meta.textContent = 'v' + version + ' · ' + Math.round(file.size / 1e6) + ' MB'
+    if (/^sha256:[a-f0-9]{64}$/.test(file.digest)) {
+      const row = document.getElementById(id + '-hash')
+      const pre = document.createElement('pre')
+      const code = document.createElement('code')
+      code.textContent = file.name + '\n' + file.digest.slice(7)
+      pre.append(code)
+      row.append(pre)
+      row.hidden = false
     }
-  } catch { /* offline or blocked: the plain link still works */ }
-})()
+  } catch { /* The edition's release page remains available. */ }
+}
+latest('claude', 'inboxcell-releases', 'InboxCell-AI-Setup-')
+latest('qwen', 'inboxcell-qwen-releases', 'InboxCell-Qwen-Setup-')
 </script>
 </body>
 </html>

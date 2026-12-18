@@ -1,8 +1,8 @@
-# InboxCell AI
+# InboxCell for Windows
 
-Installers and the install page for InboxCell AI, a Windows app that turns messages into reviewed updates of Excel sheets.
+[Install page](https://nickszone.github.io/inboxcell-releases/) served from main by GitHub Pages.
 
-- **Install:** https://nickszone.github.io/inboxcell-releases/
-- **All versions:** https://github.com/NicksZone/inboxcell-releases/releases
-
-The install page is `index.html`, served by GitHub Pages from the `main` branch. It reads the newest version from the latest release, so it needs no edit when a version is published.
+The page looks up the latest installers and SHA-256 digests independently for
+[Claude](https://github.com/NicksZone/inboxcell-releases/releases) and
+[local Qwen](https://github.com/NicksZone/inboxcell-qwen-releases/releases).
+Only the install page and release assets belong here. The application source is separate.
